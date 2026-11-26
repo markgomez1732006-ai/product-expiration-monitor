@@ -1,4 +1,4 @@
-const CACHE_NAME = "product-expiration-monitor-v3";
+const CACHE_NAME = "product-expiration-monitor-v4";
 
 const APP_FILES = [
     "./index.html",
