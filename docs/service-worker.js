@@ -1,12 +1,12 @@
-const CACHE_NAME = "product-expiration-monitor-v4";
+const CACHE_NAME = "product-expiration-monitor-v5";
 
 const APP_FILES = [
     "./index.html",
     "./style.css",
     "./app.js",
     "./manifest.json",
-    "./icon-192.svg",
-    "./icon-512.svg"
+    "./icon-192.png",
+    "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {

@@ -3,10 +3,53 @@ const productList = document.getElementById("product-list");
 const searchInput = document.getElementById("search-input");
 const statusFilter = document.getElementById("status-filter");
 const submitButton = form.querySelector('button[type="submit"]');
+const installButton = document.getElementById("install-button");
+const appMessage = document.getElementById("app-message");
 
 
 let products = [];
 let editingProductId = null;
+let installPrompt = null;
+
+function showMessage(message) {
+    appMessage.textContent = message;
+    appMessage.hidden = false;
+}
+
+function isAppInstalled() {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+}
+
+if (isAppInstalled()) {
+    installButton.hidden = true;
+} else {
+    window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        installPrompt = event;
+    });
+
+    installButton.addEventListener("click", async () => {
+        if (!installPrompt) {
+            showMessage("Sa Chrome, buksan ang ⋮ menu at piliin ang Install app o Install page as app.");
+            return;
+        }
+
+        installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        installPrompt = null;
+
+        if (choice.outcome === "accepted") {
+            showMessage("Sinimulan na ang pag-install ng app.");
+        }
+    });
+
+    window.addEventListener("appinstalled", () => {
+        installPrompt = null;
+        installButton.hidden = true;
+        showMessage("Naka-install na ang app sa device na ito.");
+    });
+}
 
 try {
     const savedProducts = JSON.parse(localStorage.getItem("products")) || [];
@@ -139,6 +182,7 @@ function renderProducts() {
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
+    const wasEditing = editingProductId !== null;
 
     const productData = {
         name: document.getElementById("product-name").value.trim(),
@@ -166,6 +210,7 @@ form.addEventListener("submit", function (event) {
     editingProductId = null;
     form.reset();
     submitButton.textContent = "Add product";
+    showMessage(wasEditing ? "Product updated." : "Product added.");
 });
 
 productList.addEventListener("click", function (event) {
@@ -186,6 +231,7 @@ productList.addEventListener("click", function (event) {
         products = products.filter(item => item.id !== productId);
         saveProducts();
         renderProducts();
+        showMessage("Product deleted.");
     }
 
     if (button.dataset.action === "edit") {

@@ -51,6 +51,9 @@ body {
 .header > p:not(.eyebrow) { max-width: 550px; margin: 14px 0 0; color: #d0e2d8; font-size: 15px; line-height: 1.6; }
 #install-button { position: relative; margin-top: 20px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.26); border-radius: 10px; background: #f0faf3; color: #14543e; font-size: 13px; }
 #install-button:hover { background: #d9f2e2; }
+.install-help { margin: 9px 0 0; color: #c3ddce; font-size: 12px; }
+.app-message { margin: 0 0 16px; padding: 12px 15px; border: 1px solid #cfe4d6; border-radius: 12px; background: #f5fbf6; color: #245a40; font-size: 14px; line-height: 1.5; }
+.app-message[hidden], #install-button[hidden] { display: none; }
 
 .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-bottom: 18px; }
 .summary-card, .panel { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }

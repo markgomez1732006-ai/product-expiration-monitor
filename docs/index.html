@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track product quantities and expiry dates, and quickly find items that need attention.">
     <meta name="theme-color" content="#287b58">
     <link rel="manifest" href="manifest.json">
     <title>Product Expiration Monitor</title>
@@ -15,8 +16,11 @@
             <p class="eyebrow">INVENTORY</p>
             <h1>Expiration Monitor</h1>
             <p>Keep track of products and their expiry dates.</p>
-            <button id="install-button" type="button" hidden>Install app</button>
+            <button id="install-button" type="button" aria-describedby="install-help">Install app</button>
+            <p id="install-help" class="install-help">Install this app on your device for quicker access.</p>
         </header>
+
+        <p id="app-message" class="app-message" role="status" aria-live="polite" hidden></p>
 
         <section class="summary">
             <article class="summary-card">
